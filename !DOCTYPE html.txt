@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Vinay ❤️ Chaithanya</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<style>
+body {
+  margin: 0;
+  height: 100vh;
+  background: radial-gradient(circle at top, #ffdde1, #ee9ca7);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  font-family: 'Segoe UI', sans-serif;
+  overflow: hidden;
+}
+
+button {
+  padding: 18px 40px;
+  font-size: 22px;
+  border: none;
+  border-radius: 40px;
+  background: crimson;
+  color: #fff;
+  cursor: pointer;
+  box-shadow: 0 12px 30px rgba(0,0,0,0.3);
+  animation: pulse 1.5s infinite;
+}
+
+@keyframes pulse {
+  0% {transform: scale(1);}
+  50% {transform: scale(1.08);}
+  100% {transform: scale(1);}
+}
+
+/* Heart Shape */
+#heartBox {
+  display: none;
+  position: relative;
+  width: 280px;
+  height: 260px;
+  background: crimson;
+  transform: rotate(-45deg);
+  animation: pop 1s ease forwards;
+}
+
+#heartBox::before,
+#heartBox::after {
+  content: "";
+  position: absolute;
+  width: 280px;
+  height: 260px;
+  background: crimson;
+  border-radius: 50%;
+}
+
+#heartBox::before {
+  top: -140px;
+  left: 0;
+}
+
+#heartBox::after {
+  left: 140px;
+  top: 0;
+}
+
+@keyframes pop {
+  from {transform: scale(0) rotate(-45deg);}
+  to {transform: scale(1) rotate(-45deg);}
+}
+
+/* Letter */
+#letter {
+  position: absolute;
+  width: 200px;
+  height: 200px;
+  background: white;
+  border-radius: 12px;
+  padding: 15px;
+  text-align: center;
+  top: 30px;
+  left: 40px;
+  transform: rotate(45deg);
+  box-shadow: 0 10px 30px rgba(0,0,0,0.4);
+  animation: slideUp 2s ease forwards;
+}
+
+@keyframes slideUp {
+  from {opacity: 0; transform: translateY(40px) rotate(45deg);}
+  to {opacity: 1; transform: translateY(0) rotate(45deg);}
+}
+
+#letter h2 {
+  margin: 5px 0;
+  color: crimson;
+}
+
+#letter p {
+  font-size: 14px;
+  color: #444;
+}
+
+/* Floating Hearts */
+.heart {
+  position: fixed;
+  bottom: -20px;
+  font-size: 18px;
+  color: crimson;
+  animation: float 6s linear infinite;
+}
+
+@keyframes float {
+  0% {transform: translateY(0); opacity:1;}
+  100% {transform: translateY(-800px); opacity:0;}
+}
+</style>
+</head>
+
+<body>
+
+<button id="start">Open My Heart ❤️</button>
+
+<div id="heartBox">
+  <div id="letter">
+    <h2>Vinay ❤️ Chaithanya</h2>
+    <p>
+      My love,<br><br>
+      You are my smile on bad days,<br>
+      my peace in chaos,<br>
+      and my forever Valentine 💖<br><br>
+      I choose you, today and always.
+    </p>
+  </div>
+</div>
+
+<script>
+document.getElementById("start").onclick = function () {
+  this.style.display = "none";
+  document.getElementById("heartBox").style.display = "block";
+  createHearts();
+};
+
+function createHearts() {
+  setInterval(() => {
+    const h = document.createElement("div");
+    h.className = "heart";
+    h.innerHTML = "❤️";
+    h.style.left = Math.random() * 100 + "vw";
+    h.style.fontSize = (16 + Math.random() * 24) + "px";
+    document.body.appendChild(h);
+    setTimeout(() => h.remove(), 6000);
+  }, 300);
+}
+</script>
+
+</body>
+</html>
